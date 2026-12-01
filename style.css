@@ -1,15 +1,15 @@
 :root {
-  --bg-primary: #F8F7F4;
-  --bg-secondary: #F0EEE9;
-  --bg-card: #FFFFFF;
-  --border-subtle: rgba(26, 26, 46, 0.10);
-  --border-hover: rgba(26, 26, 46, 0.22);
-  --text-primary: #1A1A2E;
-  --text-secondary: #5A5A72;
-  --text-tertiary: #9090A8;
-  --accent: #6366F1;
-  --accent-dim: rgba(99, 102, 241, 0.10);
-  --accent-border: rgba(99, 102, 241, 0.35);
+  --bg-primary: #0D1117;
+  --bg-secondary: #131A22;
+  --bg-card: #161D26;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --text-primary: #E6EDF3;
+  --text-secondary: #8B98A5;
+  --text-tertiary: #5C6773;
+  --accent: #00D9A0;
+  --accent-dim: rgba(0, 217, 160, 0.12);
+  --accent-border: rgba(0, 217, 160, 0.35);
   --font-mono: 'JetBrains Mono', monospace;
   --font-sans: 'Inter', sans-serif;
 }
@@ -166,11 +166,11 @@ a {
 
 .btn-primary {
   background: var(--accent);
-  color: #FFFFFF;
+  color: #03150F;
 }
 
 .btn-primary:hover {
-  background: #4F52D4;
+  background: #00f0b0;
   transform: translateY(-1px);
 }
 
