@@ -1,15 +1,17 @@
 :root {
-  --bg-primary: #0D1117;
-  --bg-secondary: #131A22;
-  --bg-card: #161D26;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.16);
-  --text-primary: #E6EDF3;
-  --text-secondary: #8B98A5;
-  --text-tertiary: #5C6773;
-  --accent: #00D9A0;
-  --accent-dim: rgba(0, 217, 160, 0.12);
-  --accent-border: rgba(0, 217, 160, 0.35);
+  --bg-primary: #F4F2EE;
+  --bg-secondary: #EAE7E1;
+  --bg-card: #FBFAF7;
+  --border-subtle: rgba(14, 18, 32, 0.12);
+  --border-hover: rgba(14, 18, 32, 0.28);
+  --text-primary: #0E1220;
+  --text-secondary: #3A3F4B;
+  --text-tertiary: #6B7080;
+  --accent: #1F3A6B;
+  --accent-dim: rgba(31, 58, 107, 0.09);
+  --accent-border: rgba(31, 58, 107, 0.40);
+  --ink: #0E1220;
+  --charcoal: #2B2F3A;
   --font-mono: 'JetBrains Mono', monospace;
   --font-sans: 'Inter', sans-serif;
 }
@@ -37,7 +39,7 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.025) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(14,18,32,0.05) 1px, transparent 0);
   background-size: 28px 28px;
 }
 
@@ -57,7 +59,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(13, 17, 23, 0.85);
+  background: rgba(244, 242, 238, 0.88);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -121,7 +123,7 @@ a {
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
+  box-shadow: none;
 }
 
 .hero-title {
@@ -166,11 +168,11 @@ a {
 
 .btn-primary {
   background: var(--accent);
-  color: #03150F;
+  color: #F4F2EE;
 }
 
 .btn-primary:hover {
-  background: #00f0b0;
+  background: #162B52;
   transform: translateY(-1px);
 }
 
@@ -271,8 +273,8 @@ a {
   align-items: center;
   gap: 7px;
   padding: 12px 16px;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--charcoal);
+  border-bottom: 1px solid var(--ink);
 }
 
 .terminal-dot {
@@ -289,7 +291,7 @@ a {
 .terminal-path {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-tertiary);
+  color: #B9BCC6;
   margin-left: 8px;
 }
 
