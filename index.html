@@ -1,320 +1,192 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abdullah Bin Kamran — AI Undergraduate</title>
-<meta name="description" content="Portfolio of Abdullah Bin Kamran, an Artificial Intelligence undergraduate working on machine learning, NLP, and systems projects.">
+<meta name="description" content="Portfolio of Abdullah Bin Kamran, an AI undergraduate building machine learning, NLP and high-availability systems end to end.">
+<meta property="og:title" content="Abdullah Bin Kamran — AI Undergraduate">
+<meta property="og:description" content="Machine learning, NLP and systems projects, built end to end.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1020">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+  // apply saved / system theme before first paint to avoid a flash
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.classList.add('js');
+  })();
+</script>
 </head>
 <body>
 
-<div class="noise-overlay"></div>
+<a class="skip" href="#projects">Skip to projects</a>
 
-<nav class="navbar">
-  <div class="nav-inner">
-    <span class="logo">abdullah<span class="accent">.</span>dev</span>
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">abdullah<span class="accent">.</span>dev</a>
     <div class="nav-links">
-      <a href="#about">about</a>
       <a href="#projects">projects</a>
+      <a href="#lab">failover lab</a>
+      <a href="#about">about</a>
       <a href="#contact">contact</a>
+    </div>
+    <div class="nav-right">
+      <span class="clock" title="Local time (PKT)"><span class="clock-dot"></span><span id="clock">--:--</span> <small>PKT</small></span>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme">
+        <svg class="ico-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ico-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
     </div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-inner">
-    <p class="hero-eyebrow"><span class="dot"></span> open to internships &amp; remote opportunities</p>
-    <h1 class="hero-title">Abdullah Bin Kamran</h1>
-    <p class="hero-subtitle">AI undergraduate at <span class="highlight">Barani Institute of IT</span> — building systems that work end-to-end, not just notebooks that run once.</p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">view projects</a>
-      <a href="https://github.com/abdullahbinkamran" target="_blank" rel="noopener" class="btn btn-secondary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        github
-      </a>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="pulse"></span> open to internships &amp; remote opportunities</p>
+      <h1 class="hero-title reveal">Hi, I'm<br>Abdullah.</h1>
+      <div class="role-line reveal">
+        <span class="role-pre">I build</span>
+        <span class="role-card" aria-live="polite">
+          <span class="role-text" id="roleText">AI systems</span><span class="caret"></span>
+        </span>
+      </div>
+      <p class="hero-sub reveal">AI undergraduate at <strong>Barani Institute of IT</strong>. I like systems that work end to end, not notebooks that run once: from a local RAG chatbot to a PostgreSQL cluster that survives its own primary dying.</p>
+      <div class="hero-cta reveal">
+        <a href="#projects" class="btn btn-primary">See the projects <span aria-hidden="true">→</span></a>
+        <a href="#lab" class="btn btn-ghost">Break a database</a>
+      </div>
+    </div>
+
+    <figure class="hero-photo reveal">
+      <div class="arch-back"></div>
+      <div class="arch">
+        <img src="assets/photo.jpg" alt="Portrait of Abdullah Bin Kamran" width="900" height="1032" fetchpriority="high">
+      </div>
+      <figcaption class="chip chip-a"><span class="chip-k">now</span> 5th semester · AI</figcaption>
+      <div class="chip chip-b"><span class="chip-k">2025</span> PTA internship</div>
+    </figure>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Python</span><span>TensorFlow / Keras</span><span>FastAPI</span><span>PostgreSQL</span><span>Patroni</span><span>ChromaDB</span><span>Ollama</span><span>scikit-learn</span><span>Docker</span><span>Kubernetes</span><span>Linux</span><span>Java</span><span>SQL Server</span><span>NLP</span>
+      <span>Python</span><span>TensorFlow / Keras</span><span>FastAPI</span><span>PostgreSQL</span><span>Patroni</span><span>ChromaDB</span><span>Ollama</span><span>scikit-learn</span><span>Docker</span><span>Kubernetes</span><span>Linux</span><span>Java</span><span>SQL Server</span><span>NLP</span>
     </div>
   </div>
 </header>
 
 <main>
 
-  <section id="about" class="about">
-    <div class="section-inner">
-      <p class="section-label">// about</p>
-      <p class="about-text">
-        I'm an Artificial Intelligence undergraduate at Barani Institute of Information Technology, focused on machine learning, NLP, software engineering, and systems. I build complete systems rather than isolated scripts, and I often implement the same idea in two ways (array-based vs. linked structures, decoupled API vs. single script) to compare the trade-offs.
-      </p>
-      <p class="about-text">
-        I recently completed a summer internship at the Pakistan Telecommunication Authority (PTA) in the IT &amp; Systems Department, working on a RAG-based LLM assistant, PostgreSQL high-availability infrastructure, database backup and replication, and Linux-based virtualized environments.
-      </p>
+  <section class="section" id="projects">
+    <div class="wrap">
+      <p class="label reveal">// 01 · projects</p>
+      <h2 class="h2 reveal">The rack</h2>
+      <p class="lede reveal">Six things I've built, racked like servers. Click a unit to open its case study.</p>
 
-      <div class="skill-group">
-        <p class="skill-group-title">AI &amp; Machine Learning</p>
-        <div class="skills-row">
-          <span class="skill-tag">Machine Learning</span>
-          <span class="skill-tag">Artificial Neural Networks (ANN)</span>
-          <span class="skill-tag">Natural Language Processing (NLP)</span>
-          <span class="skill-tag">Retrieval-Augmented Generation (RAG)</span>
-          <span class="skill-tag">CNN &amp; Transfer Learning (VGG16)</span>
-          <span class="skill-tag">Intent Classification</span>
-          <span class="skill-tag">TF-IDF Search</span>
-          <span class="skill-tag">TensorFlow / Keras</span>
-          <span class="skill-tag">scikit-learn</span>
-          <span class="skill-tag">pandas</span>
-          <span class="skill-tag">NumPy</span>
-          <span class="skill-tag">Matplotlib</span>
-        </div>
-      </div>
+      <div class="rack reveal" id="rack"></div>
+    </div>
+  </section>
 
-      <div class="skill-group">
-        <p class="skill-group-title">Currently learning</p>
-        <div class="skills-row">
-          <span class="skill-tag">PyTorch</span>
-          <span class="skill-tag">NLTK / spaCy</span>
-          <span class="skill-tag">Ollama / LLMs</span>
-          <span class="skill-tag">ChromaDB</span>
-        </div>
-      </div>
+  <section class="section section-alt" id="lab">
+    <div class="wrap">
+      <p class="label reveal">// 02 · failover lab</p>
+      <h2 class="h2 reveal">Kill the primary.</h2>
+      <p class="lede reveal">A simplified simulation of what my PostgreSQL HA cluster does when a node dies. Three Linux VMs, Patroni with etcd for consensus, HAProxy and Keepalived for the virtual IP. Press the buttons and watch the cluster heal itself.</p>
 
-      <div class="skill-group">
-        <p class="skill-group-title">Web &amp; Backend</p>
-        <div class="skills-row">
-          <span class="skill-tag">FastAPI</span>
-          <span class="skill-tag">Flask</span>
-          <span class="skill-tag">REST APIs</span>
-          <span class="skill-tag">JWT Authentication</span>
-          <span class="skill-tag">SQL Server (pyodbc)</span>
-          <span class="skill-tag">HTML / CSS / JavaScript</span>
+      <div class="lab reveal">
+        <div class="lab-top">
+          <div class="vip" id="vip"><span class="vip-k">virtual IP</span><span class="vip-v" id="vipTarget">→ pg-1</span></div>
+          <div class="writes" id="writes" data-ok="true"><span class="writes-dot"></span><span id="writesText">writes available</span></div>
         </div>
-      </div>
 
-      <div class="skill-group">
-        <p class="skill-group-title">Systems &amp; Infrastructure</p>
-        <div class="skills-row">
-          <span class="skill-tag">Linux (Ubuntu)</span>
-          <span class="skill-tag">VMware Workstation</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Kubernetes</span>
-          <span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">Patroni</span>
-          <span class="skill-tag">etcd</span>
-          <span class="skill-tag">HAProxy</span>
-          <span class="skill-tag">Keepalived</span>
-        </div>
-      </div>
+        <div class="nodes" id="nodes"></div>
 
-      <div class="skill-group">
-        <p class="skill-group-title">Languages &amp; Core CS</p>
-        <div class="skills-row">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">C++</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">Data Structures &amp; Algorithms</span>
-          <span class="skill-tag">Object-Oriented Programming</span>
-          <span class="skill-tag">Database Systems</span>
-          <span class="skill-tag">Computer Architecture</span>
-          <span class="skill-tag">Operating Systems</span>
-          <span class="skill-tag">Human-Computer Interaction (HCI)</span>
+        <div class="etcd"><span class="etcd-k">etcd</span><span id="etcdText">leader key held by pg-1 · quorum healthy</span></div>
+
+        <div class="lab-actions">
+          <button class="btn btn-danger" id="btnKill">Kill primary</button>
+          <button class="btn btn-ghost" id="btnSwitch">Planned switchover</button>
+          <button class="btn btn-ghost" id="btnRecover">Recover a node</button>
+          <button class="btn btn-ghost" id="btnReset">Reset</button>
         </div>
+
+        <ol class="log" id="log" aria-live="polite"><li class="log-idle">Cluster healthy. Try killing the primary.</li></ol>
+        <p class="lab-note">Simulation for illustration. Timings and lag values are simplified. With asynchronous replication, the last few un-replicated transactions can be lost in a crash; synchronous replication trades some write latency to avoid that.</p>
       </div>
     </div>
   </section>
 
-  <section id="projects" class="projects">
-    <div class="section-inner">
-      <p class="section-label">// projects</p>
-      <h2 class="section-title">Things I've built</h2>
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <p class="label reveal">// 03 · about</p>
+        <h2 class="h2 reveal">Builder first.</h2>
+        <p class="body reveal">I'm an Artificial Intelligence undergraduate at Barani Institute of Information Technology, focused on machine learning, NLP, software engineering and systems. I build complete systems rather than isolated scripts, and I often implement the same idea two ways (array-based vs linked structures, decoupled API vs single script) to compare the trade-offs.</p>
+        <p class="body reveal">This summer I interned at the Pakistan Telecommunication Authority (PTA) in the IT &amp; Systems Department, working on a RAG-based LLM assistant, PostgreSQL high-availability infrastructure, database backup and replication, and Linux-based virtualized environments.</p>
 
-      <div class="project-grid">
+        <div class="path reveal">
+          <p class="path-title">Learning path · coursework labs</p>
+          <ol class="path-list">
+            <li>Perceptron</li><li>ANN</li><li>CNN</li><li>VGG16</li><li>Autoencoders</li><li>GANs</li><li>SOM</li>
+          </ol>
+        </div>
+      </div>
 
-        <article class="project-card">
-          <div class="terminal-bar">
-            <span class="terminal-dot red"></span>
-            <span class="terminal-dot yellow"></span>
-            <span class="terminal-dot green"></span>
-            <span class="terminal-path">java</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">BST Car Booking System</h3>
-            <p class="card-desc">A console-based car booking system built on custom Binary Search Trees — implemented twice, once array-based and once linked-node, to compare the two approaches directly for both car and customer records.</p>
-            <div class="card-tags">
-              <span class="tag">Java</span>
-              <span class="tag">Data Structures</span>
-              <span class="tag">OOP</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/abdullahbinkamran/bst-car-booking-system" target="_blank" rel="noopener" class="card-link">
-                view on github
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="terminal-bar">
-            <span class="terminal-dot red"></span>
-            <span class="terminal-dot yellow"></span>
-            <span class="terminal-dot green"></span>
-            <span class="terminal-path">python</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Car Price Prediction System</h3>
-            <p class="card-desc">A decoupled ML application predicting used-car market value. A Flask REST API handles model inference and preprocessing, while a separate Tkinter desktop client consumes it asynchronously — mirroring a real client-server split rather than a single notebook script.</p>
-            <div class="card-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Flask</span>
-              <span class="tag">scikit-learn</span>
-              <span class="tag">Tkinter</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/abdullahbinkamran/Car-Price-Prediction-Model" target="_blank" rel="noopener" class="card-link">
-                view on github
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="terminal-bar">
-            <span class="terminal-dot red"></span>
-            <span class="terminal-dot yellow"></span>
-            <span class="terminal-dot green"></span>
-            <span class="terminal-path">python</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Local RAG Chatbot</h3>
-            <p class="card-desc">A fully local Retrieval-Augmented Generation chatbot. Custom data is chunked and embedded into ChromaDB, then retrieved at query time and passed to Llama 3 (via Ollama) so every answer is grounded in the source data — no cloud APIs involved.</p>
-            <div class="card-tags">
-              <span class="tag">Python</span>
-              <span class="tag">RAG</span>
-              <span class="tag">ChromaDB</span>
-              <span class="tag">Ollama / Llama 3</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/abdullahbinkamran/rag-chatbot-ollama" target="_blank" rel="noopener" class="card-link">
-                view on github
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="terminal-bar">
-            <span class="terminal-dot red"></span>
-            <span class="terminal-dot yellow"></span>
-            <span class="terminal-dot green"></span>
-            <span class="terminal-path">linux / postgresql</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">PostgreSQL High Availability Cluster</h3>
-            <p class="card-desc">A production-style PostgreSQL HA environment on Linux VMs: a primary server with two standbys using streaming replication, automatic failover and switchover managed by Patroni with etcd as the consensus store, HAProxy and Keepalived for a virtual IP, replication lag monitoring, and a dedicated backup server.</p>
-            <div class="card-tags">
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Patroni</span>
-              <span class="tag">etcd</span>
-              <span class="tag">HAProxy</span>
-              <span class="tag">Keepalived</span>
-              <span class="tag">Linux</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="terminal-bar">
-            <span class="terminal-dot red"></span>
-            <span class="terminal-dot yellow"></span>
-            <span class="terminal-dot green"></span>
-            <span class="terminal-path">python / tensorflow</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Weather Image Classifier</h3>
-            <p class="card-desc">Multi-class image classification across four weather conditions: cloudy, rainy, sunny, and stratus. Built two models on the same dataset — a custom CNN trained from scratch and a VGG16 transfer learning model — to compare lightweight training against pre-trained feature extraction.</p>
-            <div class="card-tags">
-              <span class="tag">Python</span>
-              <span class="tag">TensorFlow / Keras</span>
-              <span class="tag">CNN</span>
-              <span class="tag">VGG16</span>
-              <span class="tag">Transfer Learning</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/abdullahbinkamran/weather-image-classifier" target="_blank" rel="noopener" class="card-link">
-                view on github
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="terminal-bar">
-            <span class="terminal-dot red"></span>
-            <span class="terminal-dot yellow"></span>
-            <span class="terminal-dot green"></span>
-            <span class="terminal-path">python / fastapi</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">UniBot &mdash; University Admission &amp; Student Assistant</h3>
-            <p class="card-desc">A role-based chatbot web app for BIIT with separate Guest, Student and Admin access. Guests get program, fee and eligibility answers through a guided multi-turn flow; students study from admin-uploaded materials and check teacher timetables; admins manage documents, programs and accounts. Built on a custom NLP pipeline: intent classification, entity extraction, and TF-IDF document search.</p>
-            <div class="card-tags">
-              <span class="tag">Python</span>
-              <span class="tag">FastAPI</span>
-              <span class="tag">SQL Server</span>
-              <span class="tag">NLP</span>
-              <span class="tag">TF-IDF</span>
-              <span class="tag">JWT</span>
-            </div>
-            <div class="card-links">
-              <a href="https://github.com/abdullahbinkamran/unibot-university-chatbot" target="_blank" rel="noopener" class="card-link">
-                view on github
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card project-card-empty">
-          <div class="card-body card-body-empty">
-            <p class="empty-icon">+</p>
-            <p class="empty-text">next project lands here</p>
-          </div>
-        </article>
-
+      <div class="skills">
+        <div class="skill-group reveal"><p class="skill-title">AI &amp; Machine Learning</p>
+          <div class="chips"><span>Machine Learning</span><span>ANN</span><span>CNN &amp; Transfer Learning</span><span>NLP</span><span>RAG</span><span>Intent Classification</span><span>TF-IDF Search</span><span>TensorFlow / Keras</span><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>Matplotlib</span></div></div>
+        <div class="skill-group reveal"><p class="skill-title">Web &amp; Backend</p>
+          <div class="chips"><span>FastAPI</span><span>Flask</span><span>REST APIs</span><span>JWT Auth</span><span>SQL Server</span><span>HTML / CSS / JS</span></div></div>
+        <div class="skill-group reveal"><p class="skill-title">Systems &amp; Infrastructure</p>
+          <div class="chips"><span>Linux (Ubuntu)</span><span>VMware</span><span>Docker</span><span>Kubernetes</span><span>PostgreSQL</span><span>Patroni</span><span>etcd</span><span>HAProxy</span><span>Keepalived</span></div></div>
+        <div class="skill-group reveal"><p class="skill-title">Languages &amp; Core CS</p>
+          <div class="chips"><span>Python</span><span>Java</span><span>C++</span><span>SQL</span><span>DSA</span><span>OOP</span><span>Database Systems</span><span>Computer Architecture</span><span>Operating Systems</span><span>HCI</span></div></div>
+        <div class="skill-group reveal"><p class="skill-title">Currently learning</p>
+          <div class="chips chips-soft"><span>PyTorch</span><span>NLTK / spaCy</span><span>Ollama / LLMs</span><span>ChromaDB</span></div></div>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer id="contact" class="contact">
-  <div class="section-inner">
-    <p class="section-label">// contact</p>
-    <h2 class="contact-title">Let's talk</h2>
-    <p class="contact-text">Open to internships, remote roles, collaborations, or just talking about ML and software projects.</p>
-    <div class="contact-links">
-      <a href="mailto:abdullah.binkamran33@gmail.com" class="contact-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4V4zm0 0l8 8 8-8"/></svg>
-        abdullah.binkamran33@gmail.com
-      </a>
-      <a href="https://www.linkedin.com/in/abdullah-bin-kamran-221ab82a7/" target="_blank" rel="noopener" class="contact-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        linkedin
-      </a>
-      <a href="https://github.com/abdullahbinkamran" target="_blank" rel="noopener" class="contact-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        github
-      </a>
+<footer class="section contact" id="contact">
+  <div class="wrap">
+    <p class="label reveal">// 04 · contact</p>
+    <h2 class="h2 big reveal">Got an internship<br>or a project?</h2>
+    <p class="lede reveal">Open to internships, remote roles, collaborations, or just talking about ML and systems.</p>
+    <div class="contact-links reveal">
+      <a class="btn btn-primary" href="mailto:abdullah.binkamran33@gmail.com">abdullah.binkamran33@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdullah-bin-kamran-221ab82a7/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/abdullahbinkamran" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-    <p class="footer-note">built with html, css &amp; a lot of git bash trial and error</p>
+    <p class="foot">© <span id="year">2026</span> Abdullah Bin Kamran · built by hand with HTML, CSS &amp; JavaScript</p>
   </div>
 </footer>
 
+<!-- case-study panel -->
+<dialog class="panel" id="panel" aria-labelledby="pTitle">
+  <div class="panel-bar">
+    <span class="panel-unit" id="pUnit">U1</span>
+    <button class="panel-close" id="pClose" aria-label="Close case study">✕ close</button>
+  </div>
+  <div class="panel-body">
+    <p class="panel-kind" id="pKind"></p>
+    <h3 class="panel-title" id="pTitle"></h3>
+    <p class="panel-sum" id="pSum"></p>
+    <ul class="panel-points" id="pPoints"></ul>
+    <div class="chips" id="pTags"></div>
+    <div class="panel-links" id="pLinks"></div>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
 </body>
 </html>
