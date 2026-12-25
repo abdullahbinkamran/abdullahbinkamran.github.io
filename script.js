@@ -165,11 +165,11 @@
     {
       unit: 'U4', name: 'Local RAG Chatbot', sub: 'python · chromadb · ollama',
       kind: 'LLM · Retrieval',
-      summary: 'A fully local Retrieval-Augmented Generation chatbot. Nothing leaves the machine and no cloud API is involved.',
+      summary: 'A local Retrieval-Augmented Generation chatbot. The model runs on the machine and no cloud API is involved.',
       points: [
-        'Custom data is chunked and embedded into ChromaDB.',
-        'At query time the most relevant chunks are retrieved and passed to Llama 3 through Ollama.',
-        'Answers stay grounded in the source data instead of the model guessing.'
+        'Dialog pairs are embedded into ChromaDB.',
+        'At query time the closest examples are retrieved and passed to Llama 3 through Ollama.',
+        'The retrieved examples guide the tone and content of each reply.'
       ],
       tags: ['Python', 'RAG', 'ChromaDB', 'Ollama / Llama 3'],
       link: { href: 'https://github.com/abdullahbinkamran/rag-chatbot-ollama' }, leds: 2
