@@ -152,14 +152,14 @@
     {
       unit: 'U3', name: 'Weather Image Classifier', sub: 'python · tensorflow / keras',
       kind: 'Deep learning · Computer vision',
-      summary: 'Four-class weather image classification (cloudy, rainy, sunny, stratus), built twice on the same dataset to compare a small model trained from scratch against transfer learning.',
+      summary: 'Four-class weather image classification (cloudy, rain, shine, sunrise), comparing a small CNN with a deeper VGG-style network, both trained from scratch.',
       points: [
-        'A custom CNN trained from scratch on small 28×28 inputs.',
-        'A VGG16 transfer-learning model on 224×224 inputs, reusing pre-trained features.',
+        'A small two-block CNN on 28×28 inputs.',
+        'A deeper VGG-style network on 224×224 inputs, trained without pre-trained weights.',
         'Built from my deep learning course labs, then reorganised into a clean repository with a sample dataset.',
-        'The VGG16 model file is over 1 GB, so it is kept out of Git instead of being committed.'
+        'The VGG-style model file is over 1 GB, so it is kept out of Git instead of being committed.'
       ],
-      tags: ['Python', 'TensorFlow / Keras', 'CNN', 'VGG16', 'Transfer Learning'],
+      tags: ['Python', 'TensorFlow / Keras', 'CNN', 'VGG-style', 'Computer Vision'],
       link: { href: 'https://github.com/abdullahbinkamran/weather-image-classifier' }, leds: 3
     },
     {
