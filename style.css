@@ -87,10 +87,20 @@ img { display: block; max-width: 100%; }
 .clock { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--text-2); border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 100px; }
 .clock small { color: var(--text-3); font-size: 10px; }
 .clock-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--led-ok); box-shadow: 0 0 8px var(--led-ok); }
-.theme-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); transition: transform .3s var(--ease), border-color .2s; }
-.theme-btn:hover { border-color: var(--line-strong); transform: rotate(18deg); }
-html[data-theme="light"] .ico-sun { display: none; }
-html[data-theme="dark"] .ico-moon { display: none; }
+/* lamp pull-cord theme switch */
+.lamp { position: relative; width: 44px; height: 64px; flex: none; }
+.lamp svg { position: absolute; left: 0; overflow: visible; pointer-events: none; }
+.lamp-art { top: 0; }
+.lamp-cord { top: 0; }
+.lamp-stem, .lamp-cord path { fill: none; stroke: var(--text-3); stroke-width: 1.6; stroke-linecap: round; }
+.lamp-cord path { stroke-width: 2.4; stroke-dasharray: 3 1.5; }
+.lamp-shade { fill: var(--accent); transition: fill .3s; }
+.lamp-bulb { fill: var(--text-3); transition: fill .3s, filter .3s; }
+html[data-theme="light"] .lamp-bulb { fill: #FFD76A; filter: drop-shadow(0 0 7px #FFB800) drop-shadow(0 6px 14px #FFC93C); }
+.lamp-pull { position: absolute; left: 9px; top: 68px; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.lamp-pull span { width: 13px; height: 18px; border-radius: 6px 6px 9px 9px; background: var(--led-warn); box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.lamp-pull:active { cursor: grabbing; }
+.lamp-pull:focus-visible { border-radius: 50%; }
 
 /* ============ buttons ============ */
 .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 14px; font-weight: 500; padding: 13px 22px; border-radius: 10px; border: 1px solid transparent; transition: transform .2s var(--ease), background .2s, border-color .2s, opacity .2s; }

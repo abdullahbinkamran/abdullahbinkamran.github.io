@@ -4,12 +4,70 @@
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (id) { return document.getElementById(id); };
 
-  /* ---------- theme toggle ---------- */
-  $('themeBtn').addEventListener('click', function () {
+  /* ---------- theme toggle: lamp pull cord ---------- */
+  function toggleTheme() {
     var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
-  });
+  }
+  (function () {
+    var pull = $('themeBtn'), cord = $('lampCord');
+    var x = 0, y = 0, vx = 0, vy = 0;        // knob offset from rest, and velocity
+    var drag = null, frame = 0, skipClick = false;
+    var PULL_AT = 28;                        // px of downward pull that flips the switch
+
+    function draw() {
+      pull.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      var sag = Math.max(0, -y) * 0.6;
+      cord.setAttribute('d', 'M31 28 Q' + (31 + x * 0.3 + sag) + ' ' + (55 + y * 0.5) + ' ' + (31 + x) + ' ' + (82 + y));
+    }
+    function spring() {
+      vx = (vx - x * 0.12) * 0.86;
+      vy = (vy - y * 0.18) * 0.82;
+      x += vx; y += vy;
+      if (Math.abs(x) + Math.abs(y) + Math.abs(vx) + Math.abs(vy) < 0.3) { x = y = vx = vy = 0; frame = 0; }
+      else frame = requestAnimationFrame(spring);
+      draw();
+    }
+    function release() {
+      cancelAnimationFrame(frame);
+      if (reduceMotion) { x = y = vx = vy = 0; frame = 0; draw(); }
+      else frame = requestAnimationFrame(spring);
+    }
+
+    pull.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      cancelAnimationFrame(frame);
+      drag = { id: e.pointerId, sx: e.clientX - x, sy: e.clientY - y, moved: false, cx: e.clientX, cy: e.clientY };
+      skipClick = false;
+      pull.setPointerCapture(e.pointerId);
+    });
+    pull.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (Math.abs(e.clientX - drag.cx) + Math.abs(e.clientY - drag.cy) > 6) drag.moved = true;
+      x = Math.max(-70, Math.min(30, e.clientX - drag.sx));
+      y = Math.max(-20, Math.min(70, e.clientY - drag.sy));
+      draw();
+    });
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) {
+        skipClick = true;                    // a drag must not also count as a click
+        if (e.type === 'pointerup' && y >= PULL_AT) toggleTheme();
+      }
+      drag = null; vx = vy = 0;
+      release();
+    }
+    pull.addEventListener('pointerup', end);
+    pull.addEventListener('pointercancel', end);
+
+    pull.addEventListener('click', function (e) {
+      if (skipClick && e.detail !== 0) { skipClick = false; return; }
+      toggleTheme();
+      vy = 9;                                // little tug on click / Enter / Space
+      release();
+    });
+  })();
 
   /* ---------- live clock (Pakistan time) ---------- */
   var clockEl = $('clock');
