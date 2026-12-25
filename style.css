@@ -294,3 +294,12 @@ html[data-theme="light"] .lamp-bulb { fill: #FFD76A; filter: drop-shadow(0 0 7px
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* certificates */
+.certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; margin-top: 36px; }
+.cert { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--text); text-decoration: none; }
+.cert:hover { border-color: var(--line-strong); }
+.cert img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+.cert-body { padding: 20px 22px; border-top: 1px solid var(--line); }
+.cert-body p { color: var(--text-2); font-size: 15px; margin-top: 8px; }
+.cert-body .cert-meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
