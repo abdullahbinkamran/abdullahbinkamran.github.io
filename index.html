@@ -186,6 +186,14 @@
     <p class="label reveal">// 04 · contact</p>
     <h2 class="h2 big talk reveal">Let's talk</h2>
     <p class="lede reveal">Open to internships, remote roles, collaborations, or just talking about ML and systems.</p>
+    <form class="msg reveal" id="msgForm" action="https://script.google.com/macros/s/AKfycbzaoRN8W2d2vlabsSNZQLpXhlT1jLMQwDW9FpXkitIVjDPCtNo4l4nZnxN59Bbwr55U/exec" method="post">
+      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+"></label>
+      <label class="wide">Subject<input name="subject" maxlength="150"></label>
+      <label class="wide">Message<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="wide msg-row"><button type="submit" class="btn btn-primary">Send message</button><p id="msgStatus" role="status"></p></div>
+    </form>
     <div class="contact-links reveal">
       <a class="btn btn-primary" href="mailto:abdullah.binkamran33@gmail.com">abdullah.binkamran33@gmail.com</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdullah-bin-kamran-221ab82a7/" target="_blank" rel="noopener">LinkedIn ↗</a>

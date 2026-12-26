@@ -455,3 +455,23 @@
     el.classList.add('pop'); el.style.setProperty('--d', (i % 2) * 0.12 + 's'); io.observe(el);
   });
 })();
+
+/* contact form -> Google Sheet */
+(function () {
+  var form = document.getElementById('msgForm'), status = document.getElementById('msgStatus');
+  if (!form || !window.fetch) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button');
+    if (!form.elements.name.value.trim() || !form.elements.message.value.trim()) { status.textContent = 'Please fill in your name and message.'; return; }
+    btn.disabled = true; status.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        if (t.trim() !== 'ok') throw new Error('unexpected reply');
+        form.reset(); status.textContent = 'Thanks! Your message has been sent.';
+      })
+      .catch(function () { status.textContent = 'Could not confirm it was sent. Please email me using the button below.'; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
