@@ -120,7 +120,7 @@
   /* ---------- projects: rack + case-study panel ---------- */
   var projects = [
     {
-      unit: 'U1', name: 'PostgreSQL High Availability Cluster', sub: 'linux · 3 VMs', featured: true,
+      unit: 'U1', img: 'lab', cap: 'Interactive demo on this page', name: 'PostgreSQL High Availability Cluster', sub: 'linux · 3 VMs', featured: true,
       kind: 'Infrastructure · Linux',
       summary: 'A production-style PostgreSQL environment built to keep serving writes when a node dies. One primary, two standbys, and no human needed for the failover.',
       points: [
@@ -136,10 +136,11 @@
       leds: 3
     },
     {
-      unit: 'U2', name: 'UniBot — University Admission & Student Assistant', sub: 'python · fastapi · sql server',
+      unit: 'U2', img: 'unibot', cap: 'App screenshot', name: 'UniBot — University Admission & Student Assistant', sub: 'python · fastapi · sql server',
       kind: 'NLP · Full-stack',
       summary: 'A role-based chatbot web app for BIIT. Guests, students and admins each see different things, and every answer comes from a hand-built NLP pipeline rather than an external model.',
       points: [
+        'Built with Ahmad Mustafa Kiani.',
         'Guests ask about programs, fees, deadlines and eligibility, including a guided multi-turn eligibility check.',
         'Students sign in with their ARID number to read admin-uploaded course material and check teacher timetables.',
         'Admins upload and index documents, manage programs and criteria, create student accounts and view feedback.',
@@ -150,7 +151,7 @@
       link: { href: 'https://github.com/abdullahbinkamran/unibot-university-chatbot' }, leds: 3
     },
     {
-      unit: 'U3', name: 'Weather Image Classifier', sub: 'python · tensorflow / keras',
+      unit: 'U3', img: 'weather', cap: 'Sample images from the dataset', name: 'Weather Image Classifier', sub: 'python · tensorflow / keras',
       kind: 'Deep learning · Computer vision',
       summary: 'Four-class weather image classification (cloudy, rain, shine, sunrise), comparing a small CNN with a deeper VGG-style network, both trained from scratch.',
       points: [
@@ -163,7 +164,7 @@
       link: { href: 'https://github.com/abdullahbinkamran/weather-image-classifier' }, leds: 3
     },
     {
-      unit: 'U4', name: 'Local RAG Chatbot', sub: 'python · chromadb · ollama',
+      unit: 'U4', img: 'rag', cap: 'App window, start screen', name: 'Local RAG Chatbot', sub: 'python · chromadb · ollama',
       kind: 'LLM · Retrieval',
       summary: 'A local Retrieval-Augmented Generation chatbot. The model runs on the machine and no cloud API is involved.',
       points: [
@@ -175,7 +176,7 @@
       link: { href: 'https://github.com/abdullahbinkamran/rag-chatbot-ollama' }, leds: 2
     },
     {
-      unit: 'U5', name: 'Car Price Prediction System', sub: 'python · flask · tkinter',
+      unit: 'U5', img: 'car', cap: 'App window, start screen', name: 'Car Price Prediction System', sub: 'python · flask · tkinter',
       kind: 'Machine learning · Client-server',
       summary: 'A used-car price predictor split into a real client and server, rather than one notebook script.',
       points: [
@@ -187,12 +188,13 @@
       link: { href: 'https://github.com/abdullahbinkamran/Car-Price-Prediction-Model' }, leds: 2
     },
     {
-      unit: 'U6', name: 'BST Car Booking System', sub: 'java · data structures',
+      unit: 'U6', img: 'booking', cap: 'Console output', name: 'BST Car Booking System', sub: 'java · data structures',
       kind: 'Data structures · OOP',
       summary: 'A console booking system built on custom Binary Search Trees, written twice so the two approaches can be compared head to head.',
       points: [
         'One version is array-based, the other uses linked nodes.',
         'Both manage car records and customer records.',
+        'Built with Ahmad Mustafa Kiani.',
         'The point was to see the trade-offs directly instead of trusting a textbook.'
       ],
       tags: ['Java', 'Data Structures', 'OOP'],
@@ -221,6 +223,10 @@
     var leds = document.createElement('span'); leds.className = 'unit-leds';
     for (var k = 0; k < 3; k++) { var l = document.createElement('i'); l.className = 'led'; leds.appendChild(l); }
 
+    var shot = document.createElement('span'); shot.className = 'unit-shot';
+    var im = document.createElement('img'); im.src = 'assets/projects/' + p.img + '.jpg'; im.alt = p.name + ': ' + p.cap; im.loading = 'lazy'; im.width = 1200; im.height = 750;
+    var cp = document.createElement('em'); cp.textContent = p.cap;
+    shot.appendChild(im); shot.appendChild(cp); b.appendChild(shot);
     b.appendChild(no); b.appendChild(nm); b.appendChild(st); b.appendChild(leds);
     b.addEventListener('click', function () { openPanel(p, b); });
     rack.appendChild(b);
@@ -432,4 +438,20 @@
   $('btnRecover').addEventListener('click', recover);
   $('btnReset').addEventListener('click', reset);
   render();
+})();
+
+/* showcase animations */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var bar = document.createElement('div'); bar.className = 'progress'; document.body.appendChild(bar);
+  addEventListener('scroll', function () {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+  }, { passive: true });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('pop-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.unit, .cert, .skill-group').forEach(function (el, i) {
+    el.classList.add('pop'); el.style.setProperty('--d', (i % 2) * 0.12 + 's'); io.observe(el);
+  });
 })();
