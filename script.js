@@ -141,6 +141,7 @@
       summary: 'A role-based chatbot web app for BIIT. Guests, students and admins each see different things, and every answer comes from a hand-built NLP pipeline rather than an external model.',
       points: [
         'Built with Ahmad Mustafa Kiani.',
+        'Answers questions about BIIT (Barani Institute of Information Technology).',
         'Guests ask about programs, fees, deadlines and eligibility, including a guided multi-turn eligibility check.',
         'Students sign in with their ARID number to read admin-uploaded course material and check teacher timetables.',
         'Admins upload and index documents, manage programs and criteria, create student accounts and view feedback.',
