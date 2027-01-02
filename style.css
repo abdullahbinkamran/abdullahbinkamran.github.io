@@ -356,3 +356,6 @@ html[data-theme="dark"] .band { background: #05070E; }
 .msg-row p { color: var(--text-2); font-size: 14px; }
 @media (max-width: 560px) { .msg { grid-template-columns: 1fr; } }
 .band .btn-primary { color: #0E1220; }
+
+/* centre a lone last project card */
+@media (min-width: 721px) { .rack .unit:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); } }

@@ -200,6 +200,19 @@
       ],
       tags: ['Java', 'Data Structures', 'OOP'],
       link: { href: 'https://github.com/abdullahbinkamran/bst-car-booking-system' }, leds: 2
+    },
+    {
+      unit: 'U7', img: 'graphics', cap: 'App screenshot', name: '2D Graphics Editor', sub: 'c# · windows forms · .net 8',
+      kind: 'Computer graphics · HCI',
+      summary: 'A desktop editor for drawing, editing and animating 2D shapes, built for my HCI and Computer Graphics course.',
+      points: [
+        'Lines, circles and ellipse outlines are plotted with my own DDA, Bresenham and Midpoint code.',
+        'Shapes can be moved, resized, rotated and organised in layers, with undo and redo.',
+        'Objects can be animated: move, rotate, scale and follow a path.',
+        'Drawings export as images or save in an editable XML-based format.'
+      ],
+      tags: ['C#', 'Windows Forms', 'Computer Graphics'],
+      link: { href: 'https://github.com/abdullahbinkamran/graphics-editor' }, leds: 2
     }
   ];
 
