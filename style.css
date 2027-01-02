@@ -296,7 +296,7 @@ html[data-theme="light"] .lamp-bulb { fill: #FFD76A; filter: drop-shadow(0 0 7px
 }
 
 /* certificates */
-.certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; margin-top: 36px; }
+.certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 24px; margin-top: 36px; }
 .cert { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--text); text-decoration: none; }
 .cert:hover { border-color: var(--line-strong); }
 .cert img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
