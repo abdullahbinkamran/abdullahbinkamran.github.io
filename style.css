@@ -359,3 +359,23 @@ html[data-theme="dark"] .band { background: #05070E; }
 
 /* centre a lone last project card */
 @media (min-width: 721px) { .rack .unit:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); } }
+
+/* wide screens: use more of the width and scale the content up with it */
+@media (min-width: 1360px) { .wrap { max-width: 1240px; } }
+@media (min-width: 1500px) { .wrap { zoom: 1.1; } }
+@media (min-width: 1700px) { .wrap { zoom: 1.25; } }
+@media (min-width: 2100px) { .wrap { zoom: 1.5; } }
+@media (min-width: 2500px) { .wrap { zoom: 1.75; } }
+
+/* short laptop screens: keep the hero buttons visible without scrolling */
+@media (min-width: 1000px) and (max-height: 820px) {
+  .hero { padding-top: 28px; }
+  .hero-grid { padding-bottom: 40px; }
+  .hero-title { font-size: 64px; margin-bottom: 16px; }
+  .hero-hi { margin-bottom: 8px; }
+  .role-line { margin-bottom: 16px; font-size: 22px; }
+  .hero-sub { font-size: 16px; margin-bottom: 22px; }
+  .hero-photo { width: 340px; }
+  .chip-b { right: -80px; top: 44px; }
+  .hero .pulse-wrap, .hero .eyebrow { margin-bottom: 14px; }
+}
