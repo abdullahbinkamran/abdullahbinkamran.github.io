@@ -138,7 +138,7 @@
     {
       unit: 'U2', img: 'unibot', cap: 'App screenshot', name: 'UniBot — University Admission & Student Assistant', sub: 'python · fastapi · sql server',
       kind: 'NLP · Full-stack',
-      summary: 'A role-based chatbot web app for BIIT. Guests, students and admins each see different things, and every answer comes from a hand-built NLP pipeline rather than an external model.',
+      summary: 'A role-based chatbot web app for BIIT. Guests, students and admins each see different things, backed by a hand-built NLP pipeline and a Qwen model hosted locally on my machine.',
       points: [
         'Built with Ahmad Mustafa Kiani.',
         'Answers questions about BIIT (Barani Institute of Information Technology).',
@@ -146,9 +146,10 @@
         'Students sign in with their ARID number to read admin-uploaded course material and check teacher timetables.',
         'Admins upload and index documents, manage programs and criteria, create student accounts and view feedback.',
         'Pipeline: text preprocessing, intent classification, entity extraction with query expansion, and TF-IDF cosine search over document chunks.',
+        'A locally hosted Qwen model (through Ollama) explains the retrieved study material.',
         'FastAPI backend with JWT authentication, SQL Server through pyodbc, and a single-page HTML/CSS/JS frontend.'
       ],
-      tags: ['Python', 'FastAPI', 'SQL Server', 'NLP', 'TF-IDF', 'JWT'],
+      tags: ['Python', 'FastAPI', 'SQL Server', 'NLP', 'TF-IDF', 'Ollama / Qwen', 'JWT'],
       link: { href: 'https://github.com/abdullahbinkamran/unibot-university-chatbot' }, leds: 3
     },
     {
@@ -177,10 +178,11 @@
       link: { href: 'https://github.com/abdullahbinkamran/rag-chatbot-ollama' }, leds: 2
     },
     {
-      unit: 'U5', img: 'car', cap: 'App window, start screen', name: 'Car Price Prediction System', sub: 'python · flask · tkinter',
+      unit: 'U5', img: 'car', cap: 'App showing a price estimate', name: 'Car Price Prediction System', sub: 'python · flask · tkinter',
       kind: 'Machine learning · Client-server',
       summary: 'A used-car price predictor split into a real client and server, rather than one notebook script.',
       points: [
+        'A random forest model trained on about 45,000 used-car records.',
         'A Flask REST API handles preprocessing and model inference.',
         'A separate Tkinter desktop client calls it asynchronously, so the UI never freezes while waiting.',
         'The split mirrors how ML models are served in practice.'
