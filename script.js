@@ -155,14 +155,15 @@
     {
       unit: 'U3', img: 'weather', cap: 'Sample images from the dataset', name: 'Weather Image Classifier', sub: 'python · tensorflow / keras',
       kind: 'Deep learning · Computer vision',
-      summary: 'Four-class weather image classification (cloudy, rain, shine, sunrise), comparing a small CNN with a deeper VGG-style network, both trained from scratch.',
+      summary: 'Four-class weather image classification (cloudy, rain, shine, sunrise), comparing a small CNN, LeNet-5 and a deeper VGG-style network, all trained from scratch.',
       points: [
         'A small two-block CNN on 28×28 inputs.',
+        'The classic LeNet-5 architecture on 32×32 grayscale inputs.',
         'A deeper VGG-style network on 224×224 inputs, trained without pre-trained weights.',
         'Built from my deep learning course labs, then reorganised into a clean repository with a sample dataset.',
         'The VGG-style model file is over 1 GB, so it is kept out of Git instead of being committed.'
       ],
-      tags: ['Python', 'TensorFlow / Keras', 'CNN', 'VGG-style', 'Computer Vision'],
+      tags: ['Python', 'TensorFlow / Keras', 'CNN', 'LeNet-5', 'VGG-style', 'Computer Vision'],
       link: { href: 'https://github.com/abdullahbinkamran/weather-image-classifier' }, leds: 3
     },
     {
